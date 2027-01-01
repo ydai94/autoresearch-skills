@@ -11,6 +11,8 @@ description: "实验结果出来后的系统分析流程：先写预测，再按
 
 ## 0. 准备
 
+配对分析前用项目校验器核对每个条件的完整样本 ID，保留重复行供检查。使用 research-records 时可运行其 `scripts/status.py <experiments> --ids expected.txt baseline.txt method.txt`（每行一个 ID）。集合相同仍须按 ID 对齐，不能按行号配对。若发现缺失或重复，先报告受影响的条件和样本，暂停完整题集的结论。
+
 1. 读项目配置（`{CONFIG}`；模板 `references/config_template.md`，例子 `references/config_example.md`）。配置给出：结果文件格式、完整题集、聚类单元 `{CLUSTER}`（如视频）、条件角色（方法 / 基线 / 内容对照 / 上下界参照）、元数据字段（题型、证据位置）、现成分析工具。
 2. 按 research-records 读 DESIGN、SYNTHESIS 和本实验报告；**在整张台账和全部报告里搜本实验编号与结果目录名**（如 `grep -n 'exp-56\|my_result_dir' ledger.csv reports/*.md`），找出后来分析过同一结果的行（如事后的结果分析报告），不能只看相邻几行。已有的分析不重做，只补缺的层，报告开头写 prior check。先看 RUNNING.md，确认没有别的会话在做同一分析；别的会话的完成结果可只读引用。
 3. 加载本 skill 时 `kernel.py` 自动定义：`correctness`、`cluster_boot`、`paired_table`、`flip_sets`、`churn_vs_control`、`stratify`、`letter_bias`。项目有自己的分析库（如 evalkit）时，主数字以它为准；本 skill 的函数补它没有的部分，第一次使用时把准确率和四格表的翻转数与它逐个对上，对不上就先查数据。从远程传数据时保留分数全精度：把 log-prob 舍到 3 位小数曾让 63 个 argmax 改变。

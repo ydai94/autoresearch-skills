@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Check a project's research records (stdlib only). Read-only.
 
-Usage: python3 check_records.py EXPERIMENTS_DIR [--freeze]
+Usage: python3 check_records.py EXPERIMENTS_DIR [--freeze] [--summary]
+  --summary  include active session rows and the last three ledger entries.
   --freeze  fill empty frozen_md5 cells in ledger.csv for reports that exist (the only write it does).
 Checks:
   1. size limits of the bounded files (DESIGN.md, SYNTHESIS.md, INDEX.md; STATE.md if present);
@@ -22,6 +23,7 @@ def body_md5(path):
     m = ERR.search(t); t = t[:m.start()] if m else t
     return hashlib.md5(t.rstrip().encode("utf-8")).hexdigest()
 root = sys.argv[1]; freeze = "--freeze" in sys.argv
+summary = "--summary" in sys.argv
 bad = 0
 def fail(msg):
     global bad; bad += 1; print("FAIL", msg)
@@ -43,10 +45,22 @@ if not os.path.exists(lp):
 rows = list(csv.DictReader(open(lp, encoding="utf-8")))
 hdr = open(lp, encoding="utf-8").readline().strip().split(",")
 if hdr not in (HEADER, HEADER + LOOP_COLS): fail(f"ledger header differs: {hdr}")
+if summary:
+    ids = set()
+    for row in rows:
+        key = (row.get("id") or "").strip()
+        if None in row or None in row.values():
+            fail(f"wrong number of columns for {key!r}")
+        if not key or key in ids:
+            fail(f"blank or duplicate experiment ID {key!r}")
+        ids.add(key)
+    if bad: sys.exit(1)
+    for row in rows[-3:]:
+        print("Recent:", row["id"], row["verdict"], row["title"][:80])
 seen = set(); changed = False
 for r in rows:
     rf = r.get("report_file", ""); p = os.path.join(root, rf); seen.add(os.path.normpath(rf))
-    if not os.path.exists(p): fail(f"{r['id']}: report_file not found: {rf}"); continue
+    if not os.path.isfile(p): fail(f"{r['id']}: report_file not found: {rf}"); continue
     if "/reports/" in rf:
         h = body_md5(p)
         if not r.get("frozen_md5"):
@@ -73,6 +87,7 @@ if os.path.exists(rp):
         if len(cells) < 6 or not re.match(r"20\d\d-\d\d-\d\d", cells[0]): continue
         if cells[5].startswith(("完成", "done")): continue
         active.append(cells)
+        if summary: print("Recorded active:", " | ".join(cells[:6]))
         try:
             age = datetime.datetime.now() - datetime.datetime.strptime(cells[0][:16], "%Y-%m-%d %H:%M")
             if age.total_seconds() > 86400: print("warn RUNNING.md row older than 24 h still active:", cells[1], cells[2])

@@ -103,7 +103,7 @@ if prop_path:
     text = open(prop_path, encoding="utf-8").read()
     def field(keys):
         for k in keys:
-            m = re.search(rf"^\s*(?:[-*]\s*)?{k}\s*[:：]\s*(.*)$", text, re.M | re.I)
+            m = re.search(rf"^\s*(?:[-*]\s*)?{k}\s*[:：][ \t]*(.*)$", text, re.M | re.I)
             if m: return m.group(1).strip()
         return ""
     pdir = field(["方向", "direction"]); plev = field(["层级", "level"]); pnew = field(["新证据", "new evidence"])

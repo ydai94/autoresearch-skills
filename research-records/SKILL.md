@@ -16,7 +16,7 @@ description: "项目实验记录的组织规范与维护流程：每个实验一
 | `ledger.csv` | 每个实验一行（字段见 references/templates.md） | 只追加行；改 verdict / notes 要在 notes 写日期 | 不限，用代码查 |
 | `STATE.md` | 交接文件：目标、当前假设、最近 3 次尝试、封锁清单、下一步（模板见 references/loop_guard.md） | 每轮结束整份重写 | 4 KB |
 | `INDEX.md` | 每个实验目录一行 | 可改 | 8 KB |
-| `RUNNING.md` | 正在进行的工作：每个会话一行（开始时间、在做什么、会改哪些文件、作业号、状态） | 开工加一行，结束标"完成" | — |
+| `RUNNING.md` | 正在进行的工作：每个写入会话一行（开始时间、在做什么、会改哪些文件、作业号、状态） | 开工加一行，结束标"完成" | — |
 | `closed.md` | 已关闭的方向：试了什么、为什么停、重开条件 | 只追加 | 不限，开工不读 |
 | `superseded.md` | 被推翻的结论：旧 → 新，各带出处 | 只追加 | 不限，开工不读 |
 | `<实验目录>/reports/NN_YYYY-MM-DD_<slug>.md` | 一个实验的结果原文（设计、作业号、数字、局限） | **写完冻结**，只能在末尾追加 `## 更正（日期）` | 单个文件建议 ≤ 4 KB |
@@ -25,8 +25,15 @@ description: "项目实验记录的组织规范与维护流程：每个实验一
 
 分析和解释只写进 SYNTHESIS / closed / superseded，不写进实验报告。
 
+## 接手、提案和结果检查
+已有标准台账时，按当前任务选一条命令（路径相对本 skill）。只读查看不登记会话，不改文件。独立盲审按其证据范围执行，跳过常规交接。
+- 普通接手运行 `python3 scripts/status.py <experiments>`，看登记中的会话、最近三条实验、记录错误和封锁方向。再按下节核对原文。遇到作业号查实时调度状态，离线标未知。
+- 提案时加 `--proposal proposal.md`，已包含下节的查重。先核对方向和层级是否填写正确。失败时先查原因，不能靠改名或空泛的“新证据”绕过检查。连续失败按原有阈值（连续三次）复查，转 experiment-unstuck。
+- 有结果时加 `--ids expected.txt baseline.txt method.txt`。每行一个唯一 ID，无表头，预期清单来自实验设计。重复测量用样本和轮次的组合键。缺失、多余、重复或空 ID 先修复，再按 ID 对齐交给 result-analysis。已有等价校验可直接用。
+- 命令只读，非零退出先处理对应问题。概览中的 BLOCK 只限制相关方向和层级。通过后仍需确认授权、资源预算和并发占用。只报告当前阻碍和一个下一步，保留提案所需的 prior check。
+
 ## 开工时读什么（固定顺序，不整份载入单个报告）
-0. 先看 `RUNNING.md`，并给自己加一行。要改共享文件（DESIGN、SYNTHESIS、ledger、closed、superseded、INDEX）时，如果别的会话占着同一个文件，就等它标"完成"再改。结束时把自己那行标"完成"。
+0. 先看 `RUNNING.md`，实际写入前给自己加一行。要改共享文件（DESIGN、SYNTHESIS、ledger、closed、superseded、INDEX）时，如果别的会话占着同一个文件，就等它标"完成"再改。结束时把自己那行标"完成"。
 1. `STATE.md`（有就先读；新会话只靠它接上进度，不靠折叠摘要）→ `DESIGN.md` → `SYNTHESIS.md` → `INDEX.md`。
 2. 台账：用代码筛选（`csv` 模块；按 tests / benchmark / verdict / 关键词），而不是通读。
 3. 只在需要具体数字或设置时，打开台账指向的那一份报告。

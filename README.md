@@ -50,6 +50,27 @@ Each project needs a filled config (`project_config_template.md` / `config_templ
 The bundled examples describe a fictional project. Per-project logs and idea archives
 (`research-ideation/references/run_log.md`, `persona_log.md`, `archives/`) start empty and fill as you run.
 
+## Quick checks for existing experiment records
+
+Run from the repository root with Python 3.8+ and the standard library. Keep the three scripts
+`status.py`, `check_records.py` and `check_loop.py` together if copying them to a cluster.
+
+```sh
+python3 research-records/scripts/status.py experiments
+python3 research-records/scripts/status.py experiments --proposal proposal.md
+python3 research-records/scripts/status.py experiments --ids expected.txt baseline.txt method.txt
+```
+
+The first command shows recorded sessions, the last three ledger entries, record integrity
+and stalled directions. The second also checks a [proposal](research-records/references/loop_guard.md).
+The third checks each result against the planned sample IDs. Use one unique ID per line without
+a header. For repeated trials include the seed in the ID. Join by ID before paired analysis.
+
+All three commands are read-only. A nonzero exit means a check failed. A direction block applies
+to proposals in that direction at the indicated levels. It does not fail the overview.
+Inspect warnings and verify live jobs, budget and permission separately. The tool never submits jobs.
+Run the smoke tests with `python3 research-records/tests/test_status.py`.
+
 ## Sources
 
 `research-ideation/references/provenance.md` lists the papers and open-source skills each step draws on (Google
