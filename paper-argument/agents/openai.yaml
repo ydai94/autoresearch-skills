@@ -1,0 +1,4 @@
+interface:
+  display_name: "论文论证与行文"
+  short_description: "检查英文实证论文的段落主张、实验衔接、数字解释与贡献定位"
+  default_prompt: "用 $paper-argument 检查这段英文论文，指出读者在哪一步会跟不上，再给出保留证据和研究范围的改写。"

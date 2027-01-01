@@ -13,6 +13,8 @@ Helpers in `kernel.py`: `arxiv_section`, `section_text`, `strip_latex`,
 `style_profile`, `compare_style`, `ai_tells`, `long_or_passive`, `copy_check`,
 `content_check`.
 
+For empirical manuscripts, read [the author’s argument preferences](../paper-argument/SKILL.md) before line editing if available. Apply them to paragraph logic and evidence first. Treat the sentence patterns below as options, especially purpose-first openers and concluding transitions.
+
 ## Workflow
 
 1. **Scope.** Section(s), venue, paper type, subfield. Read the user's prose rules

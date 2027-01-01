@@ -22,6 +22,7 @@ Each folder is one skill in the Agent Skills format (`SKILL.md` with YAML front 
 
 | Skill | What it does |
 |---|---|
+| [paper-argument](paper-argument/) | Reviews the logic of empirical papers. Connects experiments to the questions they resolve, clarifies denominators, and helps distinguish findings from implications. Includes [worked examples](paper-argument/references/examples.md). |
 | [paper-polish](paper-polish/) | Polishes one paper section by building a style sheet from strong papers in the target venue (LaTeX source from arXiv), then rewriting to that register and removing AI-sounding prose; checks every number and citation survives. |
 | [paper-polish-fullpaper](paper-polish-fullpaper/) | Whole-paper polish: write the story spine first, one reviewer sub-agent per section (suggestions only), one integrator that accepts or rejects each suggestion against the spine, compiles, and lists changed passages. |
 | [anti-defensive-writing-en](anti-defensive-writing-en/) | Rules against defensive paper writing: find the single strongest result and build the narrative around it; no experiment diaries, no volunteered weaknesses. |
@@ -37,6 +38,8 @@ Copy a skill folder into your agent's skill directory, e.g. for Claude Code:
 git clone https://github.com/ydai94/autoresearch-skills
 cp -r autoresearch-skills/research-ideation ~/.claude/skills/
 ```
+
+For standalone writing feedback, copy `paper-argument/` into your agent's skills directory. It needs no project config. When installed alongside `paper-polish` or `paper-polish-fullpaper`, it also guides their argument review.
 
 The skills were written for an agent harness with sub-agents and a Python kernel. Some steps call that harness's
 helpers (`host.delegate` for parallel sub-agents, `host.llm` for batch model calls); in another harness, map them to its

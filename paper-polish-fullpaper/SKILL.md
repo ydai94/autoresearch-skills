@@ -7,6 +7,8 @@ description: "Whole-paper polish with sub-agents organised around ONE story line
 
 Project-agnostic. Fill a config (`configs/TEMPLATE.md`; filled example `configs/example.md`) and refer to its fields as {FIELD}. The per-sentence method (exemplars, checklists, `content_check`, `ai_tells`, `copy_check`) lives in the `paper-polish` skill; every sub-agent loads it.
 
+For empirical manuscripts, read [the author’s argument preferences](../paper-argument/SKILL.md) if available. Include them in the writing rules. At integration, read paragraph openings in sequence and check what each experiment resolves. Keep the author’s approved structure and necessary evidence in scope.
+
 ## Core rule (user lesson)
 
 The story line comes FIRST and is handed to EVERY sub-agent. Reviewers that see only their own section optimise it locally (more numbers, more hedges, repeated claims). The spine tells each reviewer what job its section does, what claim it must leave, and what it must not repeat. The integrator then judges every suggestion against the same spine.
